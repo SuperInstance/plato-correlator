@@ -1,6 +1,6 @@
-use crate::types::{FusedEvent, FusionRule, ShadowRef};
-use crate::priority::PriorityQueue;
 use crate::classifier::EventClassifier;
+use crate::priority::PriorityQueue;
+use crate::types::{FusedEvent, FusionRule, ShadowRef};
 
 const TEMPORAL_WINDOW_MS: u64 = 500;
 
@@ -80,14 +80,15 @@ impl Correlator {
         }
 
         // Group shadows by location
-        let mut groups: std::collections::HashMap<String, Vec<usize>> = std::collections::HashMap::new();
+        let mut groups: std::collections::HashMap<String, Vec<usize>> =
+            std::collections::HashMap::new();
         for (i, s) in self.shadows.iter().enumerate() {
             groups.entry(s.location.clone()).or_default().push(i);
         }
 
         let mut fused_indices: std::collections::HashSet<usize> = std::collections::HashSet::new();
 
-        for (_location, indices) in &groups {
+        for indices in groups.values() {
             if indices.len() < 2 {
                 continue;
             }
@@ -103,11 +104,7 @@ impl Correlator {
                     if a.source == b.source {
                         continue;
                     }
-                    let time_diff = if a.timestamp > b.timestamp {
-                        a.timestamp - b.timestamp
-                    } else {
-                        b.timestamp - a.timestamp
-                    };
+                    let time_diff = a.timestamp.abs_diff(b.timestamp);
                     if time_diff <= TEMPORAL_WINDOW_MS {
                         fused_indices.insert(ai);
                         fused_indices.insert(aj);
@@ -128,7 +125,10 @@ impl Correlator {
                                     confidence,
                                     rule.severity,
                                 )
-                                .with_suggested_action(&format!("Action for: {}", rule.output_event));
+                                .with_suggested_action(&format!(
+                                    "Action for: {}",
+                                    rule.output_event
+                                ));
                                 self.pending.push(event.clone());
                                 self.priority_queue.push(event.clone());
                                 new_events.push(event);
@@ -167,5 +167,11 @@ impl Correlator {
 
     pub fn priority_queue(&mut self) -> &mut PriorityQueue {
         &mut self.priority_queue
+    }
+}
+
+impl Default for Correlator {
+    fn default() -> Self {
+        Self::new()
     }
 }

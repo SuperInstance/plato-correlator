@@ -1,6 +1,6 @@
-use std::collections::BinaryHeap;
-use std::cmp::Ordering;
 use crate::types::FusedEvent;
+use std::cmp::Ordering;
+use std::collections::BinaryHeap;
 
 /// Wrapper for priority-based ordering (critical first).
 #[derive(Debug, Clone)]

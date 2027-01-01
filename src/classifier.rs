@@ -14,9 +14,13 @@ impl EventClassifier {
         let lower = assessment.to_lowercase();
         if lower.contains("critical") || lower.contains("emergency") || lower.contains("fire") {
             Severity::Critical
-        } else if lower.contains("alert") || lower.contains("urgent") || lower.contains("intruder") {
+        } else if lower.contains("alert") || lower.contains("urgent") || lower.contains("intruder")
+        {
             Severity::Alert
-        } else if lower.contains("warning") || lower.contains("caution") || lower.contains("unusual") {
+        } else if lower.contains("warning")
+            || lower.contains("caution")
+            || lower.contains("unusual")
+        {
             Severity::Warning
         } else {
             Severity::Info
