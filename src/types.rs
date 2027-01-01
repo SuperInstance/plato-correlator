@@ -10,7 +10,12 @@ pub struct FusionRule {
 }
 
 impl FusionRule {
-    pub fn new(condition: &str, output_event: &str, min_confidence: f64, severity: Severity) -> Self {
+    pub fn new(
+        condition: &str,
+        output_event: &str,
+        min_confidence: f64,
+        severity: Severity,
+    ) -> Self {
         Self {
             condition: condition.to_string(),
             output_event: output_event.to_string(),
@@ -19,7 +24,6 @@ impl FusionRule {
         }
     }
 }
-
 
 /// Severity level for fused events.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]

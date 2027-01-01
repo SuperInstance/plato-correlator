@@ -8,16 +8,14 @@ impl FusionRule {
         let parts: Vec<&str> = self.condition.split(" AND ").collect();
         for part in parts {
             let trimmed = part.trim();
-            let matched = shadow_texts
-                .iter()
-                .any(|(source, text)| {
-                    let prefix = format!("{}.", source);
-                    if let Some(rest) = trimmed.strip_prefix(&prefix) {
-                        text.contains(rest)
-                    } else {
-                        text.contains(trimmed)
-                    }
-                });
+            let matched = shadow_texts.iter().any(|(source, text)| {
+                let prefix = format!("{}.", source);
+                if let Some(rest) = trimmed.strip_prefix(&prefix) {
+                    text.contains(rest)
+                } else {
+                    text.contains(trimmed)
+                }
+            });
             if !matched {
                 return false;
             }
